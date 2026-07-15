@@ -8,7 +8,9 @@ async function onRegister() {
   errorMsg.value = "";
   try {
     const res = await auth.register();
-    if (res.error) {
+    if (!res) {
+      errorMsg.value = "注册失败: 未知错误";
+    } else if (res.error) {
       errorMsg.value =
         res.error.message ||
         `注册失败: ${res.error.status} ${res.error.statusText}`;

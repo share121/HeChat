@@ -4,7 +4,7 @@ export const useAuthStore = defineStore("auth", () => {
   const { $auth } = useNuxtApp();
 
   // 会话（镜像 Better Auth 的响应式 session，作为全应用唯一真相源）
-  const session = $auth.useSession();
+  const session = $auth?.useSession();
 
   // 登录/注册表单草稿：跨页保留，成功或离开时清空
   const email = ref("");
@@ -18,6 +18,7 @@ export const useAuthStore = defineStore("auth", () => {
   }
 
   async function login() {
+    if (!$auth) return;
     const res = await $auth.signIn.email({
       email: email.value,
       password: password.value,
@@ -27,6 +28,7 @@ export const useAuthStore = defineStore("auth", () => {
   }
 
   async function register() {
+    if (!$auth) return;
     const res = await $auth.signUp.email({
       email: email.value,
       password: password.value,
@@ -37,6 +39,7 @@ export const useAuthStore = defineStore("auth", () => {
   }
 
   function logout() {
+    if (!$auth) return;
     return $auth.signOut();
   }
 

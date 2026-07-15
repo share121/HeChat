@@ -8,7 +8,9 @@ async function onLogin() {
   errorMsg.value = "";
   try {
     const res = await auth.login();
-    if (res.error) {
+    if (!res) {
+      errorMsg.value = "登录失败: 未知错误";
+    } else if (res.error) {
       errorMsg.value =
         res.error.message ||
         `登录失败: ${res.error.status} ${res.error.statusText}`;

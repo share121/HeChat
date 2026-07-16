@@ -1,0 +1,8 @@
+# 本地开发用密钥（不要提交真实值，已被 .gitignore 忽略）
+# 生产环境请用 wrangler secret put BETTER_AUTH_SECRET 设置
+BETTER_AUTH_SECRET=replace-with-a-random-secret
+
+# Better Auth 的应用 base URL（对应官方文档的 BETTER_AUTH_URL）
+# dev 时 baseURL 在代码里设为 undefined（同源代理），此值仅供 prod 跨域直连用
+# 生产环境请用 wrangler secret put BETTER_AUTH_URL 设置（值为你的 worker 域名，如 https://hechat-worker.xxx.workers.dev）
+BETTER_AUTH_URL=http://localhost:3000

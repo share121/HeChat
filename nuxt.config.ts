@@ -14,9 +14,8 @@ export default defineNuxtConfig({
     devProxy: {
       // 本地开发：把前端的 /api/auth 代理到本地 worker（localhost:8787），保证 cookie 同站
       "/api/auth": {
-        target: "http://localhost:8787",
+        target: "http://localhost:8787/api/auth",
         changeOrigin: true,
-        prependPath: false,
       },
     },
   },

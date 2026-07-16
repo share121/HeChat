@@ -11,14 +11,14 @@ async function onRegister() {
     if (!res) {
       errorMsg.value = "注册失败: 未知错误";
     } else if (res.error) {
-      errorMsg.value =
-        res.error.message ||
-        `注册失败: ${res.error.status} ${res.error.statusText}`;
+      errorMsg.value = res.error.message
+        ? `注册失败: ${res.error.message}`
+        : `注册失败: ${res.error.status} ${res.error.statusText}`;
     } else {
       await navigateTo("/");
     }
   } catch (e) {
-    errorMsg.value = String(e);
+    errorMsg.value = `注册失败: ${e}`;
   } finally {
     loading.value = false;
   }

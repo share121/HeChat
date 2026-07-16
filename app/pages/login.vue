@@ -11,14 +11,14 @@ async function onLogin() {
     if (!res) {
       errorMsg.value = "登录失败: 未知错误";
     } else if (res.error) {
-      errorMsg.value =
-        res.error.message ||
-        `登录失败: ${res.error.status} ${res.error.statusText}`;
+      errorMsg.value = res.error.message
+        ? `登录失败: ${res.error.message}`
+        : `登录失败: ${res.error.status} ${res.error.statusText}`;
     } else {
       await navigateTo("/");
     }
   } catch (e) {
-    errorMsg.value = String(e);
+    errorMsg.value = `登录失败: ${e}`;
   } finally {
     loading.value = false;
   }

@@ -1,0 +1,22 @@
+# For more details on how to configure Wrangler, refer to:
+# https://developers.cloudflare.com/workers/wrangler/configuration/
+
+name = "hechat-worker"
+main = "src/index.ts"
+compatibility_date = "2026-07-15"
+compatibility_flags = ["nodejs_compat"]
+upload_source_maps = true
+
+[vars]
+ENV = "development"
+# Better Auth 应用 base URL（dev 默认值；生产由 wrangler secret put BETTER_AUTH_URL 覆盖）
+BETTER_AUTH_URL = "http://localhost:3000"
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hechat-db"
+database_id = "${CLOUDFLARE_DATABASE_ID}"
+migrations_dir = "./drizzle"

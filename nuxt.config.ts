@@ -1,26 +1,24 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  compatibilityDate: "2025-07-15",
+  compatibilityDate: "2026-07-16",
   devtools: { enabled: true },
-  modules: ["@nuxt/eslint", "@nuxt/ui", "@pinia/nuxt"],
+  modules: ["nitro-cloudflare-dev", "@nuxt/eslint", "@nuxt/ui", "@pinia/nuxt"],
   css: ["~/assets/css/main.css"],
   runtimeConfig: {
     public: {
-      // 本地留空 → 走同源 /api/auth 代理；生产填 worker 域名
-      authBaseUrl: process.env.NUXT_PUBLIC_AUTH_BASE_URL || "",
-    },
-  },
-  nitro: {
-    devProxy: {
-      // 本地开发：把前端的 /api/auth 代理到本地 worker（localhost:8787），保证 cookie 同站
-      "/api/auth": {
-        target: "http://localhost:8787/api/auth",
-        changeOrigin: true,
-      },
+      // 本地留空；生产填 worker 域名
+      baseUrl: "",
     },
   },
   devServer: {
     host: "0.0.0.0",
+  },
+  nitro: {
+    preset: "cloudflare_module",
+    cloudflare: {
+      deployConfig: true,
+      nodeCompat: true,
+    },
   },
   vite: {
     clearScreen: false,

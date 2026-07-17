@@ -1,59 +1,45 @@
 {
-  "name": "HeChat",
+  "name": "hechat",
   "type": "module",
   "private": true,
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
-    "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
-  },
-  "dependencies": {
-    "@nuxt/eslint": "^1.16.0",
-    "@nuxt/ui": "^4.9.0",
-    "@pinia/nuxt": "^0.11.3",
-    "@tiptap/core": "^3.27.4",
-    "@tiptap/extension-bubble-menu": "^3.27.4",
-    "@tiptap/extension-code": "^3.27.4",
-    "@tiptap/extension-collaboration": "^3.27.4",
-    "@tiptap/extension-drag-handle": "^3.27.4",
-    "@tiptap/extension-drag-handle-vue-3": "^3.27.4",
-    "@tiptap/extension-floating-menu": "^3.27.4",
-    "@tiptap/extension-horizontal-rule": "^3.27.4",
-    "@tiptap/extension-image": "^3.27.4",
-    "@tiptap/extension-mention": "^3.27.4",
-    "@tiptap/extension-node-range": "^3.27.4",
-    "@tiptap/extension-placeholder": "^3.27.4",
-    "@tiptap/markdown": "^3.27.4",
-    "@tiptap/pm": "^3.27.4",
-    "@tiptap/starter-kit": "^3.27.4",
-    "@tiptap/suggestion": "^3.27.4",
-    "@tiptap/vue-3": "^3.27.4",
-    "better-auth": "^1.6.23",
-    "eslint": "^10.7.0",
-    "nuxt": "^4.4.8",
-    "pinia": "^3.0.4",
-    "tailwindcss": "^4.3.2",
-    "typescript": "^6.0.3",
-    "vue": "^3.5.39",
-    "vue-router": "^5.1.0"
+    "preview": "npm run build && wrangler dev",
+    "postinstall": "nuxt prepare",
+    "deploy": "npm run build && wrangler deploy",
+    "cf-typegen": "wrangler types",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "browserslist": [
     "supports es6-module",
     "not IE 11"
   ],
-  "allowScripts": {
-    "vue-demi@0.14.10": true,
-    "@parcel/watcher@2.5.6": true,
-    "esbuild@0.28.1": true,
-    "esbuild@0.27.7": true,
-    "unrs-resolver@1.12.2": true
+  "dependencies": {
+    "@better-auth/i18n": "^1.6.23",
+    "@nuxt/ui": "^4.10.0",
+    "@pinia/nuxt": "^1.0.1",
+    "better-auth": "^1.6.23",
+    "drizzle-orm": "^0.45.2",
+    "nuxt": "^4.4.8",
+    "pinia": "^4.0.2",
+    "tailwindcss": "^4.3.3",
+    "vue": "^3.5.39",
+    "vue-router": "^5.1.0"
   },
   "devDependencies": {
+    "@nuxt/eslint": "^1.16.0",
     "@types/node": "^26.1.1",
+    "drizzle-kit": "^0.31.10",
+    "eslint": "^10.7.0",
+    "nitro-cloudflare-dev": "^0.2.2",
+    "nitropack": "^2.13.4",
     "postcss-preset-env": "^11.3.2",
     "prettier": "^3.9.5",
-    "prettier-plugin-tailwindcss": "^0.8.0"
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.111.0"
   }
 }

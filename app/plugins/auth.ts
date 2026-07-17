@@ -10,10 +10,10 @@ export default defineNuxtPlugin(() => {
   }
 
   const config = useRuntimeConfig();
-  // 本地开发走同源代理（authBaseUrl 为空 → 请求发到 /api/auth，由 Nuxt dev proxy 转发到 worker）
-  // 生产环境在部署时设置 NUXT_PUBLIC_AUTH_BASE_URL=https://你的worker域名
+  // Web 端 baseUrl 留空 → 走同源 /api/auth（由 Nitro 处理），无需跨域。
+  // Tauri 构建时设 NUXT_PUBLIC_BASE_URL=https://hechat.s121.top → 全 API（含 auth）走云端。
   const authClient = createAuthClient({
-    baseURL: config.public.authBaseUrl || undefined,
+    baseURL: config.public.baseUrl || undefined,
   });
 
   return {

@@ -1,0 +1,30 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hechat",
+  "main": "./.output/server/index.mjs",
+  "compatibility_date": "2026-07-16",
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./.output/public/",
+  },
+  "observability": {
+    "enabled": true,
+  },
+  "upload_source_maps": true,
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hechat-db",
+      "database_id": "1212f1ac-032d-4d6a-8b04-d8e8d3ede105",
+      "migrations_dir": "drizzle",
+    },
+  ],
+  "vars": {
+    "BETTER_AUTH_URL": "https://hechat.s121.top",
+  },
+}

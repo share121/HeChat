@@ -9,6 +9,7 @@ dist
 # Node dependencies
 node_modules
 opencode
+HeChat.bak
 .workbuddy
 
 # Logs
@@ -24,3 +25,8 @@ logs
 .env
 .env.*
 !.env.example
+.dev.vars*
+!.dev.vars.example
+
+# wrangler files
+.wrangler

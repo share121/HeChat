@@ -1,24 +1,30 @@
 import { createAuthClient } from "better-auth/vue";
 
-export default defineNuxtPlugin(() => {
-  if (!import.meta.client) {
-    return {
-      provide: {
-        auth: undefined as undefined | ReturnType<typeof createAuthClient>,
-      },
-    };
-  }
-
+export default defineNuxtPlugin(async () => {
   const config = useRuntimeConfig();
-  // Web 端 baseUrl 留空 → 走同源 /api/auth（由 Nitro 处理），无需跨域。
-  // Tauri 构建时设 NUXT_PUBLIC_BASE_URL=https://hechat.s121.top → 全 API（含 auth）走云端。
   const authClient = createAuthClient({
     baseURL: config.public.baseUrl || undefined,
   });
 
+  const session = useState<typeof authClient.$Infer.Session | null>(
+    "auth:session",
+    () => null,
+  );
+
+  if (import.meta.server) {
+    const { data } = await useFetch<typeof session.value>(
+      "/api/auth/get-session",
+      {
+        headers: useRequestHeaders(["cookie"]),
+      },
+    );
+    session.value = data.value ?? null;
+  }
+
   return {
     provide: {
       auth: authClient,
+      session,
     },
   };
 });

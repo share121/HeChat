@@ -4,6 +4,13 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ["nitro-cloudflare-dev", "@nuxt/eslint", "@nuxt/ui", "@pinia/nuxt"],
   css: ["~/assets/css/main.css"],
+  app: {
+    head: {
+      htmlAttrs: {
+        lang: "zh-CN",
+      },
+    },
+  },
   runtimeConfig: {
     public: {
       // 本地留空；生产填 worker 域名

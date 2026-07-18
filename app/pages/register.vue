@@ -32,6 +32,15 @@ async function onRegister() {
         <h1 class="text-lg font-semibold">注册</h1>
       </template>
       <form class="space-y-4" @submit.prevent="onRegister">
+        <UFormField label="用户名">
+          <UInput
+            v-model="auth.username"
+            type="text"
+            autocomplete="username"
+            placeholder="登录用的用户名"
+            class="w-full"
+          />
+        </UFormField>
         <UFormField label="邮箱">
           <UInput
             v-model="auth.email"

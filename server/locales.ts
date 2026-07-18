@@ -14,6 +14,15 @@ export const zhErrors = {
   LINKED_ACCOUNT_ALREADY_EXISTS: "关联账号已存在",
   FAILED_TO_UNLINK_LAST_ACCOUNT: "无法解绑你的最后一个账号",
 
+  // —— 用户名 ——
+  INVALID_USERNAME_OR_PASSWORD: "用户名或密码错误",
+  USERNAME_IS_ALREADY_TAKEN: "该用户名已被占用",
+  USERNAME_TOO_SHORT: "用户名太短（至少 3 个字符）",
+  USERNAME_TOO_LONG: "用户名太长（最多 30 个字符）",
+  INVALID_USERNAME: "用户名只能包含字母、数字、下划线和点",
+  INVALID_DISPLAY_USERNAME: "显示用户名包含非法字符",
+  UNEXPECTED_ERROR: "发生意外错误，请稍后重试",
+
   // —— 邮箱 / 密码 ——
   INVALID_EMAIL: "邮箱格式不正确",
   INVALID_EMAIL_OR_PASSWORD: "邮箱或密码错误",

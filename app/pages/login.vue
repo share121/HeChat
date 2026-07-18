@@ -32,11 +32,12 @@ async function onLogin() {
         <h1 class="text-lg font-semibold">登录</h1>
       </template>
       <form class="space-y-4" @submit.prevent="onLogin">
-        <UFormField label="邮箱">
+        <UFormField label="用户名 / 邮箱">
           <UInput
-            v-model="auth.email"
-            type="email"
-            placeholder="you@example.com"
+            v-model="auth.identifier"
+            type="text"
+            autocomplete="username"
+            placeholder="用户名或邮箱"
             class="w-full"
           />
         </UFormField>

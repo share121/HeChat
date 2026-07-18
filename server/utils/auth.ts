@@ -1,6 +1,6 @@
 import { betterAuth, type BetterAuthOptions } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { haveIBeenPwned } from "better-auth/plugins";
+import { haveIBeenPwned, username } from "better-auth/plugins";
 import { i18n } from "@better-auth/i18n";
 import { drizzle } from "drizzle-orm/d1";
 import * as schema from "../db/schema";
@@ -29,6 +29,7 @@ export function getAuth(env: Env): ReturnType<typeof betterAuth> {
       ],
       plugins: [
         haveIBeenPwned(),
+        username(),
         i18n({
           defaultLocale: "zh",
           detection: ["header", "cookie"],

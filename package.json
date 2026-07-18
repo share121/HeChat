@@ -11,7 +11,10 @@
     "deploy": "npm run build && wrangler deploy",
     "cf-typegen": "wrangler types",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "db:generate": "drizzle-kit generate",
+    "db:local": "wrangler d1 migrations apply hechat-db --local",
+    "db:remote": "wrangler d1 migrations apply hechat-db --remote"
   },
   "browserslist": [
     "supports es6-module",

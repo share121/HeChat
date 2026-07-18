@@ -8,14 +8,18 @@ export const useAuthStore = defineStore("auth", () => {
   const session = $session;
 
   // 登录/注册表单草稿：跨页保留，成功或离开时清空
+  const identifier = ref(""); // 登录框：用户名或邮箱
   const email = ref("");
   const password = ref("");
   const name = ref("");
+  const username = ref("");
 
   function resetForm() {
+    identifier.value = "";
     email.value = "";
     password.value = "";
     name.value = "";
+    username.value = "";
   }
 
   // 重新拉取会话并写回 session ref（客户端同源请求自动带 cookie）。
@@ -43,11 +47,12 @@ export const useAuthStore = defineStore("auth", () => {
     });
   }
 
+  // 登录：账号框含 @ 走邮箱登录，否则走用户名登录
   async function login() {
-    const res = await $auth.signIn.email({
-      email: email.value,
-      password: password.value,
-    });
+    const id = identifier.value.trim();
+    const res = id.includes("@")
+      ? await $auth.signIn.email({ email: id, password: password.value })
+      : await $auth.signIn.username({ username: id, password: password.value });
     if (!res.error) resetForm();
     return res;
   }
@@ -57,6 +62,7 @@ export const useAuthStore = defineStore("auth", () => {
       email: email.value,
       password: password.value,
       name: name.value,
+      username: username.value,
     });
     if (!res.error) resetForm();
     return res;
@@ -69,9 +75,11 @@ export const useAuthStore = defineStore("auth", () => {
 
   return {
     session,
+    identifier,
     email,
     password,
     name,
+    username,
     resetForm,
     login,
     register,
